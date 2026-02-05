@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>I Have a Question For You 💕</title>
+    <meta name="description" content="Someone special has a question for you...">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           CSS VARIABLES - Easy Customization
+           ========================================== */
+        :root {
+            --primary-pink: #ff6b9d;
+            --soft-pink: #ffc2d1;
+            --lavender: #e0aaff;
+            --peach: #ffcab0;
+            --rose: #ff8fab;
+            --deep-rose: #c9184a;
+            --cream: #fff5f7;
+            --text-dark: #4a1942;
+            --text-light: #fff;
+            --gradient-romantic: linear-gradient(135deg, #ffc2d1 0%, #e0aaff 50%, #ffcab0 100%);
+            --gradient-button: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #c9184a 100%);
+            --shadow-soft: 0 10px 40px rgba(255, 107, 157, 0.3);
+            --shadow-glow: 0 0 30px rgba(255, 107, 157, 0.5);
+            --font-main: 'Outfit', sans-serif;
+        }
+
+        /* ==========================================
+           RESET & BASE STYLES
+           ========================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--gradient-romantic);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ==========================================
+           FLOATING HEARTS BACKGROUND
+           ========================================== */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: floatUp 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 107, 157, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================
+           SCREEN CONTAINER
+           ========================================== */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            z-index: 10;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .screen-content {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================
+           TYPOGRAPHY
+           ========================================== */
+        .headline {
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .subtext {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: 400;
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .big-question {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 800;
+            background: var(--gradient-button);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* ==========================================
+           BUTTONS
+           ========================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-main);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-button);
+            color: var(--text-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* YES Button - Heartbeat effect */
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4081 100%);
+            color: white;
+            font-size: 1.3rem;
+            padding: 1.2rem 3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.7);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.7);
+            }
+            14% {
+                transform: scale(1.1);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.1);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 107, 157, 0);
+            }
+        }
+
+        .btn-yes:hover {
+            animation: none;
+            transform: scale(1.15);
+            box-shadow: 0 0 40px rgba(255, 107, 157, 0.8);
+        }
+
+        /* NO Button - The Trickster */
+        .btn-no {
+            background: linear-gradient(135deg, #a8a8a8 0%, #888 100%);
+            color: white;
+            font-size: 0.95rem;
+            padding: 0.8rem 1.8rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-no:hover {
+            animation: none;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+            align-items: center;
+            min-height: 150px;
+            position: relative;
+        }
+
+        /* ==========================================
+           EMOJIS & DECORATIONS
+           ========================================== */
+        .emoji-large {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        /* ==========================================
+           CONFETTI CANVAS
+           ========================================== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* ==========================================
+           SUCCESS SCREEN SPECIAL
+           ========================================== */
+        .success-content {
+            animation: successPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes successPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-5deg);
+            }
+            60% {
+                transform: scale(1.1) rotate(2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .date-ideas {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .date-ideas h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--deep-rose);
+        }
+
+        .date-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .date-chip {
+            padding: 0.5rem 1rem;
+            background: var(--soft-pink);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease;
+        }
+
+        .date-chip:hover {
+            transform: scale(1.1);
+        }
+
+        .screenshot-hint {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* ==========================================
+           MUSIC TOGGLE
+           ========================================== */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            z-index: 200;
+            transition: transform 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .music-toggle.playing {
+            animation: musicPulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes musicPulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* ==========================================
+           PROGRESS DOTS
+           ========================================== */
+        .progress-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 50;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--deep-rose);
+            transform: scale(1.3);
+        }
+
+        /* ==========================================
+           NAME DISPLAY
+           ========================================== */
+        .personalized-name {
+            color: var(--deep-rose);
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           RESPONSIVE ADJUSTMENTS
+           ========================================== */
+        @media (max-width: 480px) {
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .buttons-container {
+                width: 100%;
+                padding: 0 1rem;
+            }
+
+            .date-options {
+                gap: 0.4rem;
+            }
+
+            .date-chip {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+
+        /* ==========================================
+           LOADING SCREEN
+           ========================================== */
+        .loading-heart {
+            font-size: 5rem;
+            animation: loadingBeat 0.8s ease-in-out infinite;
+        }
+
+        @keyframes loadingBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Screen 1: Landing -->
+    <section class="screen active" id="screen-1">
+        <div class="screen-content">
+            <span class="emoji-large">👀</span>
+            <h1 class="headline">Hey <span class="personalized-name" id="name-display"></span>...</h1>
+            <p class="subtext">I have an important question for you</p>
+            <button class="btn btn-primary" onclick="nextScreen(2)">
+                Continue <span class="sparkle">💕</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 2: Build Suspense 1 -->
+    <section class="screen" id="screen-2">
+        <div class="screen-content">
+            <span class="emoji-large">🤔</span>
+            <h1 class="headline">Before I ask...</h1>
+            <p class="subtext">I need to tell you something</p>
+            <button class="btn btn-primary" onclick="nextScreen(3)">
+                Okay? 😊
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 3: Build Suspense 2 -->
+    <section class="screen" id="screen-3">
+        <div class="screen-content">
+            <span class="emoji-large">😳</span>
+            <h1 class="headline">I've been thinking about you...</h1>
+            <p class="subtext">Like, a lot actually</p>
+            <button class="btn btn-primary" onclick="nextScreen(4)">
+                Go on... 👀
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 4: Build Suspense 3 -->
+    <section class="screen" id="screen-4">
+        <div class="screen-content">
+            <span class="emoji-large">🙈</span>
+            <h1 class="headline">Promise you won't laugh?</h1>
+            <p class="subtext">This is kinda nerve-wracking ngl</p>
+            <button class="btn btn-primary" onclick="nextScreen(5)">
+                I promise! 🤞
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 5: The Big Question -->
+    <section class="screen" id="screen-5">
+        <div class="screen-content">
+            <span class="emoji-large">💝</span>
+            <h1 class="headline big-question">Will you be my Valentine?</h1>
+            <p class="subtext">Please? 🥺👉👈</p>
+            <div class="buttons-container" id="buttons-container">
+                <button class="btn btn-yes" onclick="sayYes()">
+                    YES! 💘
+                </button>
+                <button class="btn btn-no" id="no-btn" onmouseover="dodgeButton()" onclick="handleNoClick()">
+                    No 😅
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 6: Success! -->
+    <section class="screen" id="screen-6">
+        <div class="screen-content success-content">
+            <span class="emoji-large">🎉</span>
+            <h1 class="headline">YAY!! 💖</h1>
+            <p class="subtext">I knew you'd say yes!! You just made my entire year!</p>
+            
+            <div class="date-ideas">
+                <h3>So... where should we go? 🥰</h3>
+                <div class="date-options">
+                    <span class="date-chip">☕ Coffee date</span>
+                    <span class="date-chip">🎬 Movie night</span>
+                    <span class="date-chip">🌅 Sunset walk</span>
+                    <span class="date-chip">🍕 Pizza & chill</span>
+                    <span class="date-chip">🎮 Gaming session</span>
+                    <span class="date-chip">🌸 Park picnic</span>
+                </div>
+            </div>
+
+            <p class="screenshot-hint">📸 Screenshot this and send it to me? 😏</p>
+        </div>
+    </section>
+
+    <!-- Progress Dots -->
+    <div class="progress-dots" id="progress-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="music-toggle" onclick="toggleMusic()" title="Toggle Music">
+        🔇
+    </button>
+
+    <script>
+        /* ==========================================
+           CONFIGURATION - Customize here!
+           ========================================== */
+        const CONFIG = {
+            defaultName: '', // Leave empty for no name, or set default
+            noButtonTexts: [
+                "Are you sure? 🥺",
+                "Wait... what? 😢",
+                "Try again 😏",
+                "You're kidding right?",
+                "Please reconsider 💔",
+                "That button is broken!",
+                "Not an option! 😤",
+                "Click the other one!",
+                "My heart... 💔",
+                "Really?? 😭"
+            ]
+        };
+
+        /* ==========================================
+           STATE MANAGEMENT
+           ========================================== */
+        let currentScreen = 1;
+        let noClickCount = 0;
+        let musicPlaying = false;
+
+        /* ==========================================
+           INITIALIZATION
+           ========================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Easter egg console message
+            console.log('%c💕 Someone special made this for you! 💕', 
+                'font-size: 20px; color: #ff6b9d; font-weight: bold;');
+            console.log('%c🤫 Psst... the NO button is rigged... shh!', 
+                'font-size: 14px; color: #888;');
+            console.log('%cMade with love ❤️', 
+                'font-size: 12px; color: #c9184a;');
+
+            // Handle URL personalization
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = "Sonali 🌹"
+            const nameDisplay = document.getElementById('name-display');
+            
+            if (name) {
+                nameDisplay.textContent = name;
+            } else {
+                nameDisplay.parentElement.innerHTML = 'Hey <span class="personalized-name">you</span> 👀...';
+            }
+
+            // Create floating hearts
+            createFloatingHearts();
+
+            // Initialize audio
+            initAudio();
+        });
+
+        /* ==========================================
+           FLOATING HEARTS
+           ========================================== */
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-bg');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '💘', '❤️', '🩷', '🤍', '✨'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+                container.appendChild(heart);
+            }
+        }
+
+        /* ==========================================
+           SCREEN NAVIGATION
+           ========================================== */
+        function nextScreen(screenNum) {
+            // Vibration feedback (mobile)
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+
+            // Hide current screen
+            document.getElementById(`screen-${currentScreen}`).classList.remove('active');
+            
+            // Show new screen
+            currentScreen = screenNum;
+            document.getElementById(`screen-${currentScreen}`).classList.add('active');
+
+            // Update progress dots
+            updateProgressDots();
+
+            // Hide progress dots on success screen
+            if (screenNum === 6) {
+                document.getElementById('progress-dots').style.display = 'none';
+            }
+        }
+
+        function updateProgressDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index < currentScreen) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        /* ==========================================
+           NO BUTTON SHENANIGANS 😈
+           ========================================== */
+        function dodgeButton() {
+            const btn = document.getElementById('no-btn');
+            const container = document.getElementById('buttons-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Random position within container bounds
+            const maxX = containerRect.width - btn.offsetWidth;
+            const maxY = containerRect.height - btn.offsetHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.position = 'absolute';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            
+            // Shrink slightly each time
+            const currentSize = parseFloat(getComputedStyle(btn).fontSize);
+            if (currentSize > 10) {
+                btn.style.fontSize = (currentSize * 0.9) + 'px';
+            }
+
+            // Change text
+            const texts = CONFIG.noButtonTexts;
+            btn.textContent = texts[Math.floor(Math.random() * texts.length)];
+
+            // Vibration feedback
+            if (navigator.vibrate) {
+                navigator.vibrate([30, 20, 30]);
+            }
+        }
+
+        function handleNoClick() {
+            noClickCount++;
+            
+            const btn = document.getElementById('no-btn');
+            
+            if (noClickCount >= 5) {
+                // After 5 attempts, just redirect to yes
+                sayYes();
+                return;
+            }
+
+            // Teleport away!
+            dodgeButton();
+            
+            // Extra effects after multiple attempts
+            if (noClickCount >= 3) {
+                btn.style.opacity = Math.max(0.3, 1 - (noClickCount * 0.15));
+            }
+        }
+
+        /* ==========================================
+           SUCCESS CELEBRATION
+           ========================================== */
+        function sayYes() {
+            // Intense vibration celebration!
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100, 50, 200]);
+            }
+
+            // Show success screen
+            nextScreen(6);
+
+            // Launch confetti
+            launchConfetti();
+
+            // Play success sound (if music was enabled)
+            if (musicPlaying) {
+                // Could add a success sound here
+            }
+        }
+
+        /* ==========================================
+           CONFETTI SYSTEM
+           ========================================== */
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confettiPieces = [];
+            const colors = ['#ff6b9d', '#ffc2d1', '#e0aaff', '#ffcab0', '#ff8fab', '#c9184a', '#ff4081'];
+            const shapes = ['❤️', '💕', '💖', '✨', '🎉', '💗', '🩷'];
+
+            // Create confetti pieces
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 100,
+                    size: Math.random() * 10 + 5,
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 4 - 2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 10 - 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: Math.random() > 0.5 ? shapes[Math.floor(Math.random() * shapes.length)] : null,
+                    wobble: Math.random() * 10,
+                    wobbleSpeed: Math.random() * 0.1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                let stillActive = false;
+
+                confettiPieces.forEach(piece => {
+                    if (piece.y < canvas.height + 20) {
+                        stillActive = true;
+
+                        piece.y += piece.speedY;
+                        piece.x += piece.speedX + Math.sin(piece.wobble) * 2;
+                        piece.wobble += piece.wobbleSpeed;
+                        piece.rotation += piece.rotationSpeed;
+
+                        ctx.save();
+                        ctx.translate(piece.x, piece.y);
+                        ctx.rotate(piece.rotation * Math.PI / 180);
+
+                        if (piece.shape) {
+                            ctx.font = `${piece.size * 2}px Arial`;
+                            ctx.fillText(piece.shape, 0, 0);
+                        } else {
+                            ctx.fillStyle = piece.color;
+                            ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size);
+                        }
+
+                        ctx.restore();
+                    }
+                });
+
+                if (stillActive) {
+                    requestAnimationFrame(animate);
+                }
+            }
+
+            animate();
+
+            // Second wave of confetti
+            setTimeout(() => {
+                confettiPieces.forEach(piece => {
+                    piece.y = -20 - Math.random() * 100;
+                    piece.x = Math.random() * canvas.width;
+                });
+                animate();
+            }, 1500);
+        }
+
+        /* ==========================================
+           AUDIO SYSTEM
+           ========================================== */
+        let audioContext;
+        let oscillator;
+
+        function initAudio() {
+            // We'll use Web Audio API for a simple melody
+            // This avoids needing external audio files
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('music-toggle');
+            
+            if (!musicPlaying) {
+                playBackgroundMusic();
+                btn.textContent = '🔊';
+                btn.classList.add('playing');
+                musicPlaying = true;
+            } else {
+                stopBackgroundMusic();
+                btn.textContent = '🔇';
+                btn.classList.remove('playing');
+                musicPlaying = false;
+            }
+        }
+
+        function playBackgroundMusic() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                playMelody();
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        function stopBackgroundMusic() {
+            if (audioContext) {
+                audioContext.close();
+                audioContext = null;
+            }
+        }
+
+        function playMelody() {
+            if (!audioContext) return;
+
+            // Simple romantic melody notes (frequencies)
+            const melody = [
+                { freq: 523.25, duration: 0.3 }, // C5
+                { freq: 587.33, duration: 0.3 }, // D5
+                { freq: 659.25, duration: 0.3 }, // E5
+                { freq: 698.46, duration: 0.5 }, // F5
+                { freq: 659.25, duration: 0.3 }, // E5
+                { freq: 587.33, duration: 0.3 }, // D5
+                { freq: 523.25, duration: 0.5 }, // C5
+                { freq: 0, duration: 0.5 },      // Rest
+            ];
+
+            let time = audioContext.currentTime;
+
+            melody.forEach(note => {
+                if (note.freq > 0) {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(note.freq, time);
+                    
+                    gain.gain.setValueAtTime(0.1, time);
+                    gain.gain.exponentialRampToValueAtTime(0.01, time + note.duration);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    
+                    osc.start(time);
+                    osc.stop(time + note.duration);
+                }
+                time += note.duration;
+            });
+
+            // Loop the melody
+            if (musicPlaying) {
+                setTimeout(playMelody, melody.reduce((acc, n) => acc + n.duration, 0) * 1000);
+            }
+        }
+
+        /* ==========================================
+           RESIZE HANDLER
+           ========================================== */
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        /* ==========================================
+           TOUCH DEVICE DETECTION FOR NO BUTTON
+           ========================================== */
+        if ('ontouchstart' in window) {
+            const noBtn = document.getElementById('no-btn');
+            noBtn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                dodgeButton();
+            }, { passive: false });
+        }
+    </script>
+</body>
+</html>
